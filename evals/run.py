@@ -51,7 +51,7 @@ def ask_agent(case):
             break
         except agent.ModelUnavailable as e:  # rate limit: wait and repeat the question, never score it
             if attempt == 3:
-                raise SystemExit(f"Model unavailable ({e}). No results written.")
+                raise SystemExit(f"Model unavailable ({e}). No results written.") from e
             time.sleep(15)
     shown = [(v, half) for _, v, half, _ in figures(r.text)]
     return {"id": case["id"], "kind": case["kind"], "passed": grade(case, r.status, r.text, shown), "status": r.status,
