@@ -1,0 +1,10 @@
+[theme]
+base = "light"
+primaryColor = "#252f7a"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f3f9"
+textColor = "#151a3a"
+borderColor = "#d5d9e8"
+baseRadius = "4px"
+font = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap, sans-serif"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap, monospace"
