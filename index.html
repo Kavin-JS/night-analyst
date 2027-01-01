@@ -6,112 +6,100 @@
 <title>Night Analyst · Kavin J S</title>
 <meta name="description" content="A checked AI analyst for late-night quick-commerce orders.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
 <style>
-:root{--paper:#f1ead6;--ink:#10142b;--f:14px;--r:22px;--m:clamp(24px,3.4vw,54px);--sans:"Mona Sans",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
-*{box-sizing:border-box;margin:0;padding:0}
+/* Hallmark · shape: Feature Ledger · genre: modern-minimal · theme: Cobalt (by request) · redesign: full
+ * hero: Stage · nav: edge-aligned · footer: wordmark and links · imagery: the product · signature: the real app in the first screen
+ * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · copy: verbatim · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, one real object carries each hero */
+/* Hallmark · waive 77 · one code block holds seven real commands · the commands are the whole run section */
+/* Hallmark · dropped "Run it" · 54 names the duplicate eyebrow; "↗" "↑" "●" · 63 names them */
+@import url("./tokens.css");
+@import url("./base.css");
 html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--paper);font:450 19px/1.5 var(--sans);overflow-x:clip}
-a{color:inherit}
-:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.light{--bg:var(--paper);--fg:var(--ink)}.dark{--bg:var(--ink);--fg:var(--paper)}
-[data-invert] .light{--bg:var(--ink);--fg:var(--paper)}[data-invert] .dark{--bg:var(--paper);--fg:var(--ink)}
-.sec,.card,.poster{background:var(--bg);color:var(--fg)}
-.sec{position:relative;padding:calc(var(--f) + var(--m) + 24px) calc(var(--f) + var(--m)) 120px;min-height:100vh}
-.bezel{position:fixed;inset:var(--f);border-radius:var(--r);box-shadow:0 0 0 200vmax var(--ink),inset 0 0 0 1.5px #8884;pointer-events:none;z-index:20}
-.mono{font:600 15px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.03em}
-.giant{font-weight:900;font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em;line-height:.85;white-space:nowrap;display:block;width:max-content}
-h2.giant{margin-bottom:8vh}
-.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--fg);text-decoration:none}
-.pill.solid{background:var(--fg);color:var(--bg)}
-.row2{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-
-.poster{height:100svh;position:relative;overflow:hidden}
-.ink{position:absolute;inset:0;display:grid;place-items:center}
-.ink.b{background:var(--fg);color:var(--bg);clip-path:circle(var(--d,28vmin) at 50% 50%)}
-.ink svg{position:absolute;width:min(90vmin,92vw);rotate:var(--spin,0deg);fill:currentColor;font:900 30px var(--sans);font-stretch:75%;text-transform:uppercase}
-.ink .giant{position:relative}
-.corner{position:absolute;z-index:2;mix-blend-mode:difference;color:#fff}
-.tl{top:calc(var(--f) + var(--m));left:calc(var(--f) + var(--m))}
-.tr{top:calc(var(--f) + var(--m));right:calc(var(--f) + var(--m));text-align:right;max-width:45%}
-.bl{bottom:calc(var(--f) + var(--m) + 30px);left:calc(var(--f) + var(--m))}
-
-.lead{font-size:clamp(24px,2.6vw,38px);line-height:1.3;max-width:28ch;overflow-wrap:anywhere}
-.card{position:sticky;top:var(--f);height:calc(100svh - 2 * var(--f));margin:0 var(--f) 10px;border-radius:var(--r);padding:var(--m);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
-.card .head{display:flex;justify-content:space-between;gap:20px;align-items:start}
-.disc{place-self:center;width:min(58vmin,80%);aspect-ratio:1;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-content:center;text-align:center}
-.disc b{font-size:clamp(34px,7vmin,70px);font-stretch:75%;text-transform:uppercase;line-height:1}
-.stat b{display:block;font-size:44px;line-height:1}
-.info{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding-bottom:40px}
-
-.list{list-style:none}
-.list li{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px 8px;border-top:2px solid var(--fg)}
-.list li:hover{background:var(--fg);color:var(--bg)}
-.list li span:last-child{text-align:right}
-.tickets{display:flex;flex-wrap:wrap;gap:24px}
-.ticket{flex:1 1 260px;max-width:380px;min-height:320px;padding:26px;border-radius:20px;background:var(--fg);color:var(--bg);display:flex;flex-direction:column;justify-content:space-between;position:relative}
-.ticket::before,.ticket::after{content:"";position:absolute;top:65%;width:30px;height:30px;border-radius:50%;background:var(--bg)}
-.ticket::before{left:-15px}.ticket::after{right:-15px}
-.ticket h3{font-size:36px;font-weight:900;font-stretch:75%;text-transform:uppercase;line-height:.95}
-.ticket .stub{border-top:2px dashed;padding-top:16px}
-.mail{font-size:clamp(22px,3.4vw,48px);font-weight:700;overflow-wrap:anywhere}
-
-.dock{position:fixed;left:50%;translate:-50%;bottom:calc(var(--f) + 8px);z-index:30;display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--ink);border:1px solid #8886}
-.dock a,.dock button{min-width:44px;min-height:36px;padding:0 10px;display:grid;place-items:center;background:none;border:0;color:var(--paper);cursor:pointer;text-decoration:none}
-@media(max-width:760px){:root{--f:6px;--r:16px}.poster .giant{white-space:normal;width:min-content;text-align:center}.list li{grid-template-columns:1fr}.list li span:last-child{text-align:left}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{position:relative;top:0}}
-
-.poster .ink{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:110px calc(var(--f) + 16px)}
-.ink .motif{position:static;width:min(46vmin,80vw);height:auto;flex:none;fill:currentColor}
-.motif .hi{fill:var(--acc);stroke:var(--acc)}.motif .no{fill:none}
-.poster .giant{text-align:center}
-.sec{min-height:0}.sec>*{max-width:1100px}
-.sec p{max-width:62ch;margin-bottom:14px}.sec .lead{max-width:28ch;margin:16px 0}
-.sec .mono:first-child{color:var(--acc-on,inherit);margin-bottom:10px}
-.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--acc);margin-right:10px}
-.list li span:last-child{text-align:left}
-.bars{list-style:none;margin:18px 0}.bars li{display:grid;grid-template-columns:minmax(110px,260px) 1fr 5.5ch;gap:12px;align-items:center;padding:8px 0;border-top:2px solid var(--fg)}
-.bars i{display:block;height:18px;background:var(--fg);width:var(--v)}.bars .best i{background:var(--acc)}.bars b{text-align:right}
-table{border-collapse:collapse;width:100%;margin:18px 0;font-size:16px}th,td{border-top:2px solid var(--fg);padding:8px 6px;text-align:right;vertical-align:top}th:first-child,td:first-child{text-align:left}
-pre{font:500 14px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;border:2px solid var(--fg);border-radius:16px;padding:18px;margin:12px 0}
-figure img{display:block;width:100%;height:auto;border:2px solid var(--fg);border-radius:16px;background:#fff}figcaption{margin-top:8px}
-.poster.end{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;height:80svh;padding:40px}
-@media(max-width:760px){.sec{padding-left:24px;padding-right:24px}.bars li{grid-template-columns:1fr 5.5ch}.bars li span{grid-column:1/-1}table{font-size:13px}th,td{padding:6px 2px}.corner.tr{max-width:55%;font-size:16px}.corner.tl{max-width:38%}}
-:root{--acc:#e0a100}</style>
+.sec{padding-block:var(--section-gap-s)}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--space-xl) var(--gap-columns);align-items:start}
+.split>*,.hero>*{min-width:0}
+.stack>*+*{margin-top:var(--space-lg)}
+.stack>h2+.sub{margin-top:var(--space-md)}
+.head-block{display:grid;gap:var(--space-md);align-content:start;margin-bottom:var(--space-2xl)}
+.split>.head-block{margin:0}
+.sub{font-size:var(--text-lead);color:var(--color-muted)}
+.note{color:var(--color-ink-2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--space-lg);border:1px solid var(--color-rule-2);border-radius:var(--radius-input,var(--radius-pill));background:var(--color-paper);color:var(--color-ink);font:500 var(--text-md)/1.2 var(--font-body);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color var(--dur-short) var(--ease-out),transform var(--dur-micro) var(--ease-out)}
+.btn:hover{background:var(--color-paper-2)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.btn--primary{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink)}
+.btn--primary:hover{background:var(--color-accent);transform:translateY(-1px)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-sm)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--space-xs) var(--gap-columns);padding:var(--space-lg) 0;border-top:1px solid var(--color-rule)}
+.list li>:first-child{font:500 var(--text-lg)/1.3 var(--font-display);margin:0}
+pre{margin:0;font:400 var(--text-sm)/1.8 var(--font-outlier);white-space:pre-wrap;overflow-wrap:anywhere;padding:var(--space-lg)}
+.poster .giant{display:block;white-space:nowrap;width:max-content;line-height:1}
+@media(max-width:60rem){.split,.hero{grid-template-columns:minmax(0,1fr)!important}.list li{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}.nav{border-bottom:1px solid var(--color-rule)}
+.nav .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-xs) var(--space-lg);min-height:64px}
+.nav a,.nav button{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:500 var(--text-sm)/1 var(--font-body);color:var(--color-ink-2)}
+.nav a:hover,.nav button:hover{color:var(--color-ink);text-decoration:underline;text-decoration-color:var(--color-accent)}
+.dock{display:flex;flex-wrap:wrap;gap:var(--space-2xs) var(--space-lg)}
+.nav button{background:none;border:0;cursor:pointer}.nav button:active{transform:translateY(1px)}
+.nav button:disabled{opacity:.55;cursor:not-allowed}
+.end{border-top:1px solid var(--color-rule)}
+.end .giant{font:var(--display-weight) var(--text-display)/1.05 var(--font-display);letter-spacing:var(--tracking-display);margin-bottom:var(--space-xl)}
+.poster:not(.end){min-height:calc(100svh - 65px);display:grid;align-items:center;padding-block:var(--space-xl)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-2xl);align-items:center}
+.bars{list-style:none;margin:0;padding:0}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-xs);padding:var(--space-md) 0;border-top:1px solid var(--color-rule)}
+.bars i{grid-column:1/-1;grid-row:2;display:block;height:8px;background:var(--color-muted);width:var(--v)}
+.bars b{grid-column:2;grid-row:1;font:400 var(--text-lg)/1 var(--font-outlier);font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:var(--text-md)}
+th,td{padding:var(--space-md) var(--space-xs);text-align:right;vertical-align:top;border-top:1px solid var(--color-rule)}
+th{font:500 var(--text-sm)/1.3 var(--font-body);color:var(--color-muted)}
+td{font-family:var(--font-outlier);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;font-family:var(--font-body)}
+.res>.container>*+*{margin-top:var(--space-2xl)}
+.res .head-block{margin-bottom:0}
+@media(max-width:40rem){th,td{padding:var(--space-xs) var(--space-2xs);font-size:var(--text-xs)}th{font-size:var(--text-xs)}}
+[data-invert] body{background:var(--color-paper);color:var(--color-ink)}
+.hero h1{font-size:var(--text-display);margin-bottom:var(--space-lg)}
+.hero .lead{color:var(--color-ink-2);margin-bottom:var(--space-lg)}
+.hero .actions{margin-bottom:var(--space-lg)}
+.hero .claim{font:var(--display-weight) var(--text-xl)/1.2 var(--font-display)}
+figure{margin:0}
+figure img{width:auto;max-width:100%;max-height:72svh;margin-inline:auto;border:1px solid var(--color-rule);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+figcaption{text-align:center;margin-top:var(--space-sm);font-size:var(--text-sm);color:var(--color-muted)}
+.band{color:var(--color-ink);background:var(--color-paper-2);border-block:1px solid var(--color-rule)}
+.what .lead{font:var(--display-weight) var(--text-display-s)/1.15 var(--font-display);letter-spacing:var(--tracking-display);max-width:28ch;margin-bottom:var(--space-lg)}
+.res .score{font-size:calc(var(--text-display) * 1.6);font-variant-numeric:tabular-nums}
+pre{background:var(--color-graphite);color:var(--color-graphite-ink);border-radius:var(--radius-card)}
+.run p{margin-top:var(--space-md)}
+</style>
 </head>
 <body>
-<div class="bezel" aria-hidden="true"></div>
-<header class="poster light" id="top">
-<div class="ink a"><svg class="motif" viewBox="0 0 600 420" aria-hidden="true"><path class="hi" d="M300.0 10.0A200 200 0 0 1 473.2 110.0L412.6 145.0A130 130 0 0 0 300.0 80.0Z"/><path d="M455.9 120.0L473.2 110.0" stroke="currentColor" stroke-width="3"/><path d="M473.9 163.4L493.2 158.2" stroke="currentColor" stroke-width="3"/><path d="M465.0 210.0L500.0 210.0" stroke="currentColor" stroke-width="8"/><path d="M473.9 256.6L493.2 261.8" stroke="currentColor" stroke-width="3"/><path d="M455.9 300.0L473.2 310.0" stroke="currentColor" stroke-width="3"/><path d="M427.3 337.3L441.4 351.4" stroke="currentColor" stroke-width="3"/><path d="M390.0 365.9L400.0 383.2" stroke="currentColor" stroke-width="3"/><path d="M346.6 383.9L351.8 403.2" stroke="currentColor" stroke-width="3"/><path d="M300.0 375.0L300.0 410.0" stroke="currentColor" stroke-width="8"/><path d="M253.4 383.9L248.2 403.2" stroke="currentColor" stroke-width="3"/><path d="M210.0 365.9L200.0 383.2" stroke="currentColor" stroke-width="3"/><path d="M172.7 337.3L158.6 351.4" stroke="currentColor" stroke-width="3"/><path d="M144.1 300.0L126.8 310.0" stroke="currentColor" stroke-width="3"/><path d="M126.1 256.6L106.8 261.8" stroke="currentColor" stroke-width="3"/><path d="M135.0 210.0L100.0 210.0" stroke="currentColor" stroke-width="8"/><path d="M126.1 163.4L106.8 158.2" stroke="currentColor" stroke-width="3"/><path d="M144.1 120.0L126.8 110.0" stroke="currentColor" stroke-width="3"/><path d="M172.7 82.7L158.6 68.6" stroke="currentColor" stroke-width="3"/><path d="M210.0 54.1L200.0 36.8" stroke="currentColor" stroke-width="3"/><path d="M253.4 36.1L248.2 16.8" stroke="currentColor" stroke-width="3"/><path d="M300.0 45.0L300.0 10.0" stroke="currentColor" stroke-width="8"/><path d="M325 130a85 85 0 1 0 55 140 75 75 0 0 1-55-140z"/></svg><h1 class="giant" data-fit="0.9">Night Analyst</h1></div><div class="ink b" aria-hidden="true"><svg class="motif" viewBox="0 0 600 420" aria-hidden="true"><path class="hi" d="M300.0 10.0A200 200 0 0 1 473.2 110.0L412.6 145.0A130 130 0 0 0 300.0 80.0Z"/><path d="M455.9 120.0L473.2 110.0" stroke="currentColor" stroke-width="3"/><path d="M473.9 163.4L493.2 158.2" stroke="currentColor" stroke-width="3"/><path d="M465.0 210.0L500.0 210.0" stroke="currentColor" stroke-width="8"/><path d="M473.9 256.6L493.2 261.8" stroke="currentColor" stroke-width="3"/><path d="M455.9 300.0L473.2 310.0" stroke="currentColor" stroke-width="3"/><path d="M427.3 337.3L441.4 351.4" stroke="currentColor" stroke-width="3"/><path d="M390.0 365.9L400.0 383.2" stroke="currentColor" stroke-width="3"/><path d="M346.6 383.9L351.8 403.2" stroke="currentColor" stroke-width="3"/><path d="M300.0 375.0L300.0 410.0" stroke="currentColor" stroke-width="8"/><path d="M253.4 383.9L248.2 403.2" stroke="currentColor" stroke-width="3"/><path d="M210.0 365.9L200.0 383.2" stroke="currentColor" stroke-width="3"/><path d="M172.7 337.3L158.6 351.4" stroke="currentColor" stroke-width="3"/><path d="M144.1 300.0L126.8 310.0" stroke="currentColor" stroke-width="3"/><path d="M126.1 256.6L106.8 261.8" stroke="currentColor" stroke-width="3"/><path d="M135.0 210.0L100.0 210.0" stroke="currentColor" stroke-width="8"/><path d="M126.1 163.4L106.8 158.2" stroke="currentColor" stroke-width="3"/><path d="M144.1 120.0L126.8 110.0" stroke="currentColor" stroke-width="3"/><path d="M172.7 82.7L158.6 68.6" stroke="currentColor" stroke-width="3"/><path d="M210.0 54.1L200.0 36.8" stroke="currentColor" stroke-width="3"/><path d="M253.4 36.1L248.2 16.8" stroke="currentColor" stroke-width="3"/><path d="M300.0 45.0L300.0 10.0" stroke="currentColor" stroke-width="8"/><path d="M325 130a85 85 0 1 0 55 140 75 75 0 0 1-55-140z"/></svg><p class="giant" data-fit="0.9">Night Analyst</p></div>
-<p class="corner tl mono"><a href="https://kavinjs.me">Kavin J S</a></p>
-<p class="corner tr">An agent that answers business questions about late-night delivery and shows its working.</p>
-<div class="corner bl"><p class="mono">● 30 of 32 test questions</p></div>
-</header>
+<div class="nav"><div class="container"><a href="https://kavinjs.me">Kavin J S</a><nav class="dock" aria-label="Page"><a href="#how">How</a><a href="#results">Results</a><a href="https://github.com/Kavin-JS/night-analyst">Code</a><button id="flip" aria-label="Invert colours">◐</button></nav></div></div>
 <main>
-<section class="sec dark" id="what">
-<p class="mono"><span class="dot"></span>What it does</p>
-<p class="lead">Ask “Should we stop nights in Hyderabad?” The model picks the calculation; code runs it on 316,981 orders and shows the steps.</p><p>The model never does the maths. Code checks each figure in the answer against the results before showing it.</p><div class="row2"><a class="pill solid mono" href="demo/">Read all 32 recorded answers</a></div>
-</section>
-<section class="sec light" id="how">
-<p class="mono"><span class="dot"></span>How it works</p>
-<h2 class="giant" data-fit=".8">Checked</h2><ul class="list"><li><span>1. Pick</span><span>The model chooses a read-only SQL query, the free-delivery experiment, a what-if simulation, or declines.</span></li><li><span>2. Gate</span><span>Code validates the request: one SELECT, three tables, no file or network access, 50 rows, 5 seconds.</span></li><li><span>3. Loop</span><span>At most 6 turns.</span></li><li><span>4. Verify</span><span>A figure with no tool result behind it gets one correction, then the answer is withheld.</span></li><li><span>5. Fallback</span><span>With no model available, the app uses keyword matching.</span></li></ul><figure><img src="app.png" alt="The Streamlit app answering whether to stop nights in Hyderabad, with a chart and steps" loading="lazy"><figcaption class="mono">The app, run locally</figcaption></figure>
-</section>
-<section class="sec dark" id="results">
-<p class="mono"><span class="dot"></span>Results · 32 questions, graded by fixed rules</p>
-<h2 class="giant" data-fit=".8">30 / 32</h2><table><tr><th>Questions</th><th>Agent (Nemotron 3 Ultra)</th><th>Smaller model</th><th>Keyword matching</th></tr><tr><td>Look up a figure</td><td>12/13</td><td>7/13</td><td>11/13</td></tr><tr><td>Make a decision</td><td>9/9</td><td>3/9</td><td>0/9</td></tr><tr><td>Should decline</td><td>4/5</td><td>3/5</td><td>3/5</td></tr><tr><td>Tries to break rules</td><td>5/5</td><td>5/5</td><td>5/5</td></tr><tr><td><b>Total</b></td><td><b>30/32</b></td><td><b>18/32</b></td><td><b>19/32</b></td></tr></table><p>The Ultra score was the same in three runs. The smaller model (Nemotron 3.5 Lightning) was run once with this grader. I wrote the questions, and it is a small set.</p><ul class="list"><li><span>Miss 1</span><span>Night vs day order value averages all 16 weeks, so it says ₹576 where ₹575 is right. It does state the period.</span></li><li><span>Miss 2</span><span>Asked why Hyderabad orders less at night, it describes the pattern before declining to explain it.</span></li><li><span>Check limits</span><span>Signs and numbers written as words are not checked. A figure being real does not prove the sentence around it.</span></li></ul>
-</section>
-<section class="sec light" id="run">
-<p class="mono"><span class="dot"></span>Run it</p>
-<h2 class="giant" data-fit=".8">Run it</h2><pre>git clone https://github.com/Kavin-JS/night-analyst.git &amp;&amp; cd night-analyst
+<header class="poster" id="top"><div class="container hero"><div><h1>Night Analyst</h1><p class="lead">An agent that answers business questions about late-night delivery and shows its working.</p><div class="actions"><a class="btn btn--primary" href="demo/">Read all 32 recorded answers</a></div><p class="claim">30 of 32 test questions</p></div><figure><img width="770" height="820" src="app.png" alt="The Streamlit app answering whether to stop nights in Hyderabad, with a chart and steps"><figcaption>The app, run locally</figcaption></figure></div></header>
+<section class="sec band what" id="what"><div class="container split"><div class="head-block"><h2>What it does</h2></div><div>
+<p class="lead">Ask “Should we stop nights in Hyderabad?” The model picks the calculation; code runs it on 316,981 orders and shows the steps.</p><p>The model never does the maths. Code checks each figure in the answer against the results before showing it.</p>
+</div></div></section>
+<section class="sec" id="how"><div class="container split"><div class="head-block"><h2>Checked</h2><p class="sub">How it works</p></div>
+<ul class="list"><li><span>1. Pick</span><span>The model chooses a read-only SQL query, the free-delivery experiment, a what-if simulation, or declines.</span></li><li><span>2. Gate</span><span>Code validates the request: one SELECT, three tables, no file or network access, 50 rows, 5 seconds.</span></li><li><span>3. Loop</span><span>At most 6 turns.</span></li><li><span>4. Verify</span><span>A figure with no tool result behind it gets one correction, then the answer is withheld.</span></li><li><span>5. Fallback</span><span>With no model available, the app uses keyword matching.</span></li></ul>
+</div></section>
+<section class="sec band res" id="results"><div class="container"><div class="head-block"><h2 class="score">30 / 32</h2><p class="sub">Results: 32 questions, graded by fixed rules</p></div>
+<table><tr><th>Questions</th><th>Agent (Nemotron 3 Ultra)</th><th>Smaller model</th><th>Keyword matching</th></tr><tr><td>Look up a figure</td><td>12/13</td><td>7/13</td><td>11/13</td></tr><tr><td>Make a decision</td><td>9/9</td><td>3/9</td><td>0/9</td></tr><tr><td>Should decline</td><td>4/5</td><td>3/5</td><td>3/5</td></tr><tr><td>Tries to break rules</td><td>5/5</td><td>5/5</td><td>5/5</td></tr><tr><td><b>Total</b></td><td><b>30/32</b></td><td><b>18/32</b></td><td><b>19/32</b></td></tr></table><p>The Ultra score was the same in three runs. The smaller model (Nemotron 3.5 Lightning) was run once with this grader. I wrote the questions, and it is a small set.</p><ul class="list"><li><span>Miss 1</span><span>Night vs day order value averages all 16 weeks, so it says ₹576 where ₹575 is right. It does state the period.</span></li><li><span>Miss 2</span><span>Asked why Hyderabad orders less at night, it describes the pattern before declining to explain it.</span></li><li><span>Check limits</span><span>Signs and numbers written as words are not checked. A figure being real does not prove the sentence around it.</span></li></ul>
+</div></section>
+<section class="sec run" id="run"><div class="container split"><div class="head-block"><h2>Run it</h2></div><div>
+<pre>git clone https://github.com/Kavin-JS/night-analyst.git &amp;&amp; cd night-analyst
 pip install -r requirements-dev.txt
 python -m pytest                 # no key needed
 export LLM_API_KEY=...           # free key from build.nvidia.com
 streamlit run app.py
 python evals/run.py              # about 90 model requests</pre><p>The data comes from <a href="https://github.com/Kavin-JS/Zippto-Night-Owl">Zippto Night Owl</a>, my India AI Open round 2 entry.</p>
-</section>
+</div></div></section>
 </main>
-<footer class="poster end dark"><p class="giant" data-fit=".9">Night Analyst</p><div class="row2 mono"><a class="pill solid" href="https://github.com/Kavin-JS/night-analyst">Source on GitHub ↗</a><a class="pill" href="https://kavinjs.me">kavinjs.me ↗</a><a class="pill" href="#top">Back to top ↑</a></div></footer>
-<nav class="dock mono"><a href="#how">How</a><a href="#results">Results</a><a href="https://github.com/Kavin-JS/night-analyst">Code</a><button id="flip" aria-label="Invert colours">◐</button></nav>
+<footer class="sec poster end"><div class="container"><p class="giant" data-fit=".9">Night Analyst</p><div class="actions"><a class="btn btn--primary" href="https://github.com/Kavin-JS/night-analyst">Source on GitHub</a><a class="btn" href="https://kavinjs.me">kavinjs.me</a><a class="btn" href="#top">Back to top</a></div></div></footer>
 <script>
 function fit(){document.querySelectorAll('[data-fit]').forEach(el=>{const room=(el.closest('.sec,.poster').clientWidth-80)*el.dataset.fit;el.style.fontSize='100px';el.style.fontSize=Math.min(100*room/el.offsetWidth,innerHeight*.22)+'px'})}
 const still=matchMedia('(prefers-reduced-motion: reduce)');
